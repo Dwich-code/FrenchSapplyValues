@@ -1,1 +1,1 @@
-SapplyValues is a clone of the Sapply political compass, made to use 8values' UI.
+French SapplyValues est un fork du projet original SapplyValues, traduit et adapté au contexte politique français.

@@ -10,7 +10,7 @@
     </script>
 
     <meta charset="utf-8">
-    <title>SapplyValues Feedback</title>
+    <title>French SapplyValues - Questionnaire</title>
 
 
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:400,700" rel="stylesheet">
@@ -27,22 +27,22 @@
 <body>
 
 
-	<h1 class="title">SapplyValues</h1>
+	<h1 class="title">French SapplyValues</h1>
     <svg id="svgHeader" style="width: 100%;" viewBox="0 0 112 19">
-		<text x="50%" y="15" class="svgHeader">SapplyValues</text>
+		<text x="50%" y="15" class="svgHeader">French SapplyValues</text>
 	</svg>
 <hr>
 
-<h2 style="text-align:center;" id="question-number">All done!</h2>
-<p class="question" id="question-text">Did you complete this test in a serious (or at least unironic) manner?</p>
+<h2 style="text-align:center;" id="question-number">C'est terminé !</h2>
+<p class="question" id="question-text">Avez-vous répondu sérieusement à ce test (ou du moins sans ironie) ?</p>
 <div id="answers">
-    <button class="button" id="serious_extra" onclick="init_question()" style="background-color: #1b5e20;">Yes, and I'd like to (anonymously) help with ideology assignment!</button> <br>
-    <button class="button" id="serious" onclick="pass(true)" style="background-color: #4caf50;">Yes, but get me to the results!</button> <br>
-    <button class="button" onclick="pass(false)">Nah, just get me to the results!</button> <br>
-    <button class="button" id="quiz" onclick="location.href='quiz.html';" style="background-color: #4caf50; display: none;">Do the quiz!</button> <br>
+    <button class="button" id="serious_extra" onclick="init_question()" style="background-color: #1b5e20;">Oui, et je souhaite participer anonymement au questionnaire démographique</button> <br>
+    <button class="button" id="serious" onclick="pass(true)" style="background-color: #4caf50;">Oui, mais afficher directement mes résultats</button> <br>
+    <button class="button" onclick="pass(false)">Non, afficher seulement mes résultats</button> <br>
+    <button class="button" id="quiz" onclick="location.href='quiz.html';" style="background-color: #4caf50; display: none;">Faire le test</button> <br>
 </div>
-<button class="small_button" onclick="prev_question()" id="back_button" style="display: none;">Back</button>
-<button class="small_button_off" id="back_button_off" style="display: none;">Back</button><br>
+<button class="small_button" onclick="prev_question()" id="back_button" style="display: none;">Retour</button>
+<button class="small_button_off" id="back_button_off" style="display: none;">Retour</button><br>
 
 <!-- Test JS -->
 <script>
@@ -105,7 +105,7 @@
 
 
         $("#question-text").html(current.question);
-        $("#question-number").html("Question "+(qn + 1)+" of "+(questionsOrder.length));
+        $("#question-number").html("Question "+(qn + 1)+" sur "+(questionsOrder.length));
 
         $("#answers").empty();
 
@@ -116,7 +116,7 @@
 
             $("#answers").append($('<select id="select" class="selection">'));
 
-            var opt = $(`<option value=null disabled selected>Click to choose</option>`);
+            var opt = $(`<option value=null disabled selected>Cliquez pour choisir</option>`);
             $("#select").append(opt);
 
             for (const key in current.answers) {
@@ -124,9 +124,9 @@
             }
             $("<br>").insertAfter("#select");
 
-            var btn = $(`<button class="button" id="go" onclick="next_question(getActiveDropdown());" style="background-color:#4caf50; display: none;">Go!</button> <br>`);
+            var btn = $(`<button class="button" id="go" onclick="next_question(getActiveDropdown());" style="background-color:#4caf50; display: none;">Continuer</button> <br>`);
             $("#answers").append(btn);
-            createButton({"label":"Refuse","color":"#a9a9a9","effect":null});
+            createButton({"label":"Refuser","color":"#a9a9a9","effect":null});
 
             $("#select").change(function(){
                 $("#go").show()
@@ -134,10 +134,9 @@
         } else if (current.questionType === "customNumber") {
             $("#answers").append($(`<input type="tel" id="number" class="num_input" maxlength="${current.range[1].toString().length}" min="${current.range[0]}" max="${current.range[1]}"> <br>`));
 
-            var btn = $(`<button disabled class="button green_button" id="go" onclick="next_question(getActiveNumber());">Next!</button> <br>`);
+            var btn = $(`<button disabled class="button green_button" id="go" onclick="next_question(getActiveNumber());">Continuer</button> <br>`);
             $("#answers").append(btn);
-
-            createButton({"label":"Refuse","color":"#a9a9a9","effect":null});
+            createButton({"label":"Refuser","color":"#a9a9a9","effect":null});
 
             $("#number").on("input", function(){
                 var nr = Number(getActiveNumber());
@@ -152,10 +151,10 @@
         } else if (current.questionType === "customText") {
             $("#answers").append($(`<input type="text" id="text" class="text_input"> <br>`));
 
-            var btn = $(`<button disabled class="button green_button" id="go" onclick="next_question(getActiveText());">Next!</button> <br>`);
+            var btn = $(`<button disabled class="button green_button" id="go" onclick="next_question(getActiveText());">Continuer</button> <br>`);
             $("#answers").append(btn);
 
-            createButton({"label":"Refuse / Don't know","color":"#a9a9a9","effect":null});
+            createButton({"label":"Ne sais pas / Refuser","color":"#a9a9a9","effect":null});
 
             $("#text").on("input", function(){
                 if ( getActiveText().length > 0 ) {
@@ -225,7 +224,11 @@
     }
 
     function addSelect(value, name) {
-        var opt = $(`<option value='${value}'>${name}</option>`);
+        var countryName = name;
+        try {
+            countryName = new Intl.DisplayNames(['fr'], {type: 'region'}).of(value) || name;
+        } catch (err) {}
+        var opt = $(`<option value='${value}'>${countryName}</option>`);
         $("#select").append(opt);
     }
 
